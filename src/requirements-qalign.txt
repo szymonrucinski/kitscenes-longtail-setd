@@ -1,0 +1,15 @@
+# OneAlign (mPLUG-Owl2 remote code) breaks on transformers>=4.37; pins follow WorldMark evaluation/requirements.txt
+--extra-index-url https://download.pytorch.org/whl/cu121
+torch==2.4.1
+torchvision==0.19.1
+transformers==4.36.1
+accelerate==0.26.1
+sentencepiece
+protobuf
+einops
+icecream
+decord==0.6.0
+numpy<2
+pillow
+pandas
+pyarrow

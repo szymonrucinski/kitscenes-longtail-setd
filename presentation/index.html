@@ -1,0 +1,555 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Set-D method deck · Sound &amp; Vision</title>
+<style>
+
+@font-face { font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/plex-mono-400-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/plex-mono-400-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 500; font-display: swap; src: url(fonts/plex-mono-500-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 500; font-display: swap; src: url(fonts/plex-mono-500-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 600; font-display: swap; src: url(fonts/plex-mono-600-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 600; font-display: swap; src: url(fonts/plex-mono-600-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 700; font-display: swap; src: url(fonts/plex-mono-700-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 700; font-display: swap; src: url(fonts/plex-mono-700-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'IBM Plex Sans'; font-style: normal; font-weight: 400 600; font-display: swap; src: url(fonts/plex-sans-var-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'IBM Plex Sans'; font-style: normal; font-weight: 400 600; font-display: swap; src: url(fonts/plex-sans-var-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+
+@font-face { font-family: 'Plex Digits'; font-weight: 400; src: url(fonts/plex-sans-var-latin.woff2) format('woff2'); unicode-range: U+30-39, U+2E; }
+@font-face { font-family: 'IBM Plex Serif'; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/plex-serif-400-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'IBM Plex Serif'; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/plex-serif-400-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+
+:root {
+  --bg: #FCFAF7; --surface: #FFFFFF; --surface-2: #F4EFEA;
+  --fg-1: #1D0601; --fg-2: rgba(29, 6, 1, 0.70); --fg-3: #8A7F78; --fg-4: #B8ADA4;
+  --line: #E7DFD6; --line-soft: #F0EAE3;
+  --accent: #3A6BC0; --accent-ink: #2A4E8F; --accent-soft: #E8EEF9;
+  --accent-line: color-mix(in srgb, var(--accent) 26%, var(--line));
+  --grad: linear-gradient(120deg, #7C9EDD 0%, #3A6BC0 55%, #2A4E8F 100%);
+  --petrol: color-mix(in srgb, var(--accent) 20%, #0B1520);
+  --font-sans: "IBM Plex Sans", -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+  --font-serif: "IBM Plex Serif", Georgia, "Times New Roman", serif;
+
+  --t-body: 22px; --t-num: 26px; --t-cap: 19px; --t-lab: 16px; --t-item: 26px; --t-math: 21px; --t-math-card: 26px; --t-math-key: 30px; --t-chart: 17px;
+
+  --r-card: 22px; --r-in: 14px; --r-pill: 999px;
+  --stage: color-mix(in srgb, var(--surface-2) 58%, var(--surface));
+  --shadow-soft: 0 2px 14px rgba(29, 6, 1, 0.045);
+  --shadow-focal: 0 12px 30px rgba(29, 6, 1, 0.085), 0 3px 8px rgba(29, 6, 1, 0.04);
+  --rule-dots: radial-gradient(circle at 3px 3px, var(--line) 2px, transparent 2.7px) left center / 14px 6px repeat-x;
+  --rule-dots-sm: radial-gradient(circle at 2px 2px, var(--line) 1.4px, transparent 2px) left top / 9px 4px repeat-x;
+  --ease: cubic-bezier(0.2, 0, 0.2, 1);
+  --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
+  color-scheme: light;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: var(--surface-2); color: var(--fg-1); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+body.idle, body.idle * { cursor: none; }
+
+#stage { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; overflow: hidden; background: var(--bg); }
+.slide {
+  position: absolute; inset: 0; padding: 66px 96px 66px; display: none; flex-direction: column; overflow: clip;
+  background: radial-gradient(circle at center, rgba(29, 6, 1, 0.07) 1.5px, transparent 2.1px) 0 0 / 32px 32px, var(--bg);
+}
+.slide.on, .slide.leave { display: flex; }
+.slide > .head, .slide > .one { position: relative; z-index: 1; }
+.slide > .foot, .slide > .prog { z-index: 2; }
+
+.s1::before, .s7::before {
+  content: ""; position: absolute; z-index: 0; pointer-events: none; border-radius: 50%;
+  top: -260px; right: -180px; width: 880px; height: 880px;
+  background: radial-gradient(circle at center, rgba(58, 107, 192, 0.16), rgba(124, 158, 221, 0.07) 45%, transparent 70%);
+  filter: blur(80px); opacity: 0.85;
+}
+
+.slide.enter { z-index: 3; animation: fade 220ms var(--ease) both; }
+.slide.enter [data-in="a"] { animation: rise 260ms var(--ease-spring) both; }
+.slide.enter [data-in="b"] { animation: rise 300ms var(--ease-spring) 70ms both; }
+.slide.enter [data-in="c"] { animation: rise 300ms var(--ease-spring) 140ms both; }
+@keyframes fade { from { opacity: 0; } }
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .slide.enter, .slide.enter * { animation: none !important; } }
+
+.head { display: flex; align-items: baseline; gap: 24px; margin-bottom: 30px; flex: none; }
+.head .num { font: 600 22px var(--font-mono); letter-spacing: 0.12em; color: var(--accent); white-space: nowrap; }
+.head h2 { margin: 0; font: 700 52px/1.1 var(--font-mono); letter-spacing: -0.015em; white-space: nowrap; }
+.head .rule { flex: 1; height: 6px; align-self: center; background: var(--rule-dots); }
+
+.foot { position: absolute; left: 96px; bottom: 22px; font: 500 16px var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--fg-3); white-space: nowrap; }
+.foot b { font-weight: 600; color: var(--fg-2); margin-right: 22px; }
+.prog { position: absolute; left: 0; bottom: 0; height: 3px; width: calc(var(--p) * 100%); background: var(--accent); opacity: 0.42; }
+* { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+.card { background: var(--surface); border: 1.5px solid var(--line); border-radius: var(--r-card); box-shadow: var(--shadow-soft); padding: 24px 28px; }
+.card.focal { box-shadow: var(--shadow-focal); border-color: color-mix(in srgb, var(--accent) 16%, var(--line)); }
+.lab { display: block; font: 600 var(--t-lab) var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
+p { margin: 0; font: 400 var(--t-body)/1.42 var(--font-sans); color: var(--fg-2); text-wrap: pretty; }
+p b, li b { color: var(--fg-1); font-weight: 600; }
+.pill { display: inline-flex; align-items: center; align-self: flex-start; font: 600 var(--t-lab) var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); background: var(--accent-soft); border: 1.5px solid var(--accent-line); padding: 9px 20px; border-radius: var(--r-pill); white-space: nowrap; }
+.ar { display: inline-block; width: 30px; height: 14px; vertical-align: 0.02em; margin: 0 6px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+svg text { font-family: var(--font-sans); fill: var(--fg-1); }
+svg .t { font-weight: 600; font-size: 22px; }
+svg .s { font-size: var(--t-chart); fill: rgba(29, 6, 1, 0.70); }
+svg .m { font-family: var(--font-mono); font-weight: 600; font-size: var(--t-lab); letter-spacing: 0.12em; fill: var(--accent); }
+
+svg .sym { font-family: KaTeX_Math, 'Times New Roman', serif; font-style: italic; font-size: calc(var(--t-math) * 1.08); fill: var(--fg-1); }
+svg .sym.s { font-size: var(--t-chart); }
+svg .sub { font-size: var(--t-lab); fill: var(--fg-1); }
+svg .box { fill: var(--surface); stroke: var(--line); stroke-width: 1.5; }
+svg .box.soft { fill: var(--accent-soft); stroke: var(--accent-line); }
+svg .box.hot { fill: var(--accent); stroke: var(--accent-ink); }
+svg .box.q { fill: var(--surface-2); stroke: none; }
+svg .box.dash { fill: var(--bg); stroke: var(--fg-4); stroke-dasharray: 5 5; }
+svg .hot-t { fill: #fff; }
+svg .hot-s { fill: rgba(255, 255, 255, 0.88); }
+svg .wire { fill: none; stroke: var(--fg-1); stroke-width: 2; stroke-linejoin: round; }
+svg .wire.dash { stroke: var(--fg-3); stroke-dasharray: 5 5; }
+svg .ink { fill: none; stroke: var(--fg-1); stroke-linecap: round; stroke-linejoin: round; }
+svg .blue { fill: none; stroke: var(--accent); stroke-linecap: round; stroke-linejoin: round; }
+.bar { fill: var(--accent); }
+.bar.zero { fill: var(--fg-4); }
+
+svg .ax { font-size: var(--t-chart); fill: rgba(29, 6, 1, 0.70); }
+svg .ax.k { font-weight: 600; fill: var(--fg-1); }
+svg .val { font-family: var(--font-mono); font-weight: 600; font-size: var(--t-chart); fill: var(--fg-1); }
+svg .val.lg { font-size: var(--t-num); }
+svg .ax.lg { font-size: var(--t-body); }
+svg .val.dim { font-weight: 500; fill: rgba(29, 6, 1, 0.70); }
+svg .grid { stroke: var(--line); stroke-width: 1; }
+
+figure { margin: 0; }
+.gifcard { display: flex; flex-direction: column; gap: 10px; }
+.gif { position: relative; border-radius: var(--r-in); overflow: hidden; background: var(--surface-2); line-height: 0; }
+.gif img { display: block; width: 100%; height: auto; }
+
+.gif::before, .gif::after { content: ""; position: absolute; background: var(--surface); opacity: 0.92; pointer-events: none; }
+.gif.split::before, .gif.quad::before { left: calc(50% - 1px); top: 0; bottom: 0; width: 2px; }
+.gif.quad::after { top: calc(50% - 1px); left: 0; right: 0; height: 2px; }
+.gif.six::before { left: 0; right: 0; top: 0; bottom: 0; background: linear-gradient(90deg, transparent calc(33.333% - 1px), var(--surface) 0 calc(33.333% + 1px), transparent 0 calc(66.667% - 1px), var(--surface) 0 calc(66.667% + 1px), transparent 0); }
+.gif.six::after { top: calc(50% - 1px); left: 0; right: 0; height: 2px; }
+.tag { position: absolute; z-index: 1; top: 10px; font: 600 var(--t-lab)/1 var(--font-mono); letter-spacing: 0.04em; color: var(--bg); background: rgba(29, 6, 1, 0.74); border: 1px solid rgba(255, 255, 255, 0.14); padding: 6px 10px; border-radius: 7px; }
+.tag.d { background: color-mix(in srgb, var(--petrol) 84%, transparent); border-color: rgba(124, 158, 221, 0.48); color: var(--accent-soft); }
+.tag.r2 { top: calc(50% + 10px); }
+.gif.six .tag.c1, .gif.quad .tag.c1, .gif.split .tag.l { left: 10px; }
+.gif.six .tag.c2 { left: calc(33.333% + 10px); }
+.gif.six .tag.c3 { left: calc(66.667% + 10px); }
+.gif.quad .tag.c2 { left: calc(50% + 10px); }
+.gif.split .tag.r { right: 10px; }
+
+.cols { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; font: 600 var(--t-lab)/1 var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; }
+.cols span { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 9px 12px; background: var(--surface-2); color: var(--fg-2); }
+.cols span::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--fg-3); flex: none; }
+.cols span + span { background: var(--accent-soft); color: var(--accent-ink); border-left: 1.5px solid var(--accent-line); }
+.cols span + span::before { background: var(--accent); }
+
+.tile { border: 1.5px solid var(--line); border-radius: var(--r-card); padding: 18px 26px 18px; }
+.tile b { display: block; margin: 6px 0 4px; font: 700 56px/1.05 var(--font-mono); letter-spacing: -0.03em; }
+.tile > span:last-child { display: block; font: 400 var(--t-cap)/1.3 var(--font-sans); }
+.tile.medal { background: var(--grad); border-color: var(--accent-ink); box-shadow: var(--shadow-soft); }
+.tile.medal .lab, .tile.medal b, .tile.medal > span:last-child { color: #fff; }
+
+.one { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) 500px; gap: 56px; align-items: center; }
+.one > * { min-width: 0; }
+.hero svg { display: block; width: 100%; height: auto; }
+.say { font: 600 40px/1.28 var(--font-sans); letter-spacing: -0.012em; color: var(--fg-1); padding: 8px 0 10px 28px; border-left: 4px solid var(--accent); text-wrap: balance; }
+svg .m { font-size: 18px; }
+svg .L { font-size: 26px; fill: rgba(29, 6, 1, 0.70); }
+svg .Lk { font-size: 26px; font-weight: 600; fill: var(--fg-1); }
+svg .num { font-family: var(--font-mono); font-weight: 700; font-size: 96px; letter-spacing: -0.03em; fill: var(--fg-1); }
+svg .num.dim { font-weight: 500; font-size: 64px; fill: rgba(29, 6, 1, 0.70); }
+.gifcard { padding: 18px 20px; }
+.cols { font-size: 18px; }
+.cols span { padding: 11px 12px; }
+.tag { font-size: 18px; padding: 7px 11px; }
+
+.s1 { padding: 92px 96px 62px; }
+.s1 .one { grid-template-columns: 700px minmax(0, 1fr); gap: 44px; }
+.s1 .lock { display: flex; flex-direction: column; gap: 46px; }
+h1 { margin: 0; font: 700 78px/1.03 var(--font-mono); letter-spacing: -0.035em; }
+h1 .accent { color: var(--accent); }
+.s1 .say { margin-top: 30px; font-size: 34px; }
+.s1 .pill { letter-spacing: 0.06em; padding: 9px 18px; }
+.meta { display: flex; flex-direction: column; gap: 6px; padding-top: 18px; background: var(--rule-dots-sm); font: 500 18px/1.35 var(--font-mono); letter-spacing: 0.02em; color: var(--fg-2); white-space: nowrap; }
+.meta .by { color: var(--fg-1); font-weight: 600; font-size: 20px; }
+
+.meta .credit { margin-top: 10px; font: 400 19px/1.35 var(--font-sans); letter-spacing: 0; color: var(--fg-3); }
+
+.bignum { display: flex; flex-direction: column; gap: 4px; padding: 46px 60px 50px; }
+.bignum .lab { font-size: 22px; }
+.bignum b { font: 700 250px/1 var(--font-mono); letter-spacing: -0.05em; color: var(--fg-1); margin-left: -10px; }
+.bignum .sub { font: 400 30px/1.3 var(--font-sans); color: var(--fg-2); }
+
+.draw { padding: 30px 36px 30px; }
+.s6 .side { display: flex; flex-direction: column; gap: 44px; }
+.s6 .tile.medal { padding: 26px 34px 28px; }
+.s6 .tile.medal .lab { font-size: 18px; }
+.s6 .tile.medal b { font-size: 132px; margin: 4px 0 6px; }
+.s6 .tile.medal > span:last-child { font-size: 26px; }
+
+.s7 .one { grid-template-columns: minmax(0, 1fr); }
+.recap { margin: 0; padding: 0; list-style: none; counter-reset: r; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.recap li { counter-increment: r; padding: 56px 48px 72px; border-left: 1.5px solid var(--line); font: 600 58px/1.14 var(--font-sans); letter-spacing: -0.02em; color: var(--fg-1); }
+.recap li:first-child { border-left: 0; }
+.recap li::before { content: counter(r, decimal-leading-zero); display: block; margin-bottom: 34px; font: 600 22px var(--font-mono); letter-spacing: 0.12em; color: var(--accent); }
+.card.recap { padding: 0; }
+
+#hud { position: fixed; left: 24px; bottom: 24px; z-index: 10; width: min(760px, calc(100vw - 48px)); padding: 16px 22px 18px; border-radius: 16px; background: var(--petrol); color: var(--bg); box-shadow: 0 10px 30px rgba(29, 6, 1, 0.28); }
+#hud[hidden] { display: none; }
+#hud .h { display: flex; justify-content: space-between; gap: 20px; margin-bottom: 8px; font: 600 12px var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--fg-4); }
+#hud p { font: 400 18px/1.5 var(--font-serif); color: var(--bg); }
+
+body.print { overflow: visible; height: auto; }
+body.print #stage { position: static; transform: none !important; height: auto; overflow: visible; }
+body.print .slide { position: relative; display: flex; height: 1080px; break-after: page; }
+body.print #hud { display: none; }
+@page { size: 1920px 1080px; margin: 0; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <marker id="ah" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1.5 1.5 8.6 5 1.5 8.5" fill="none" stroke="#1D0601" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  <marker id="ahb" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1.5 1.5 8.6 5 1.5 8.5" fill="none" stroke="#3A6BC0" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  <marker id="ahg" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M1.5 1.5 8.6 5 1.5 8.5" fill="none" stroke="#8A7F78" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></marker>
+  
+  <g id="car">
+    <rect x="-33" y="-40" width="8" height="22" rx="3" fill="#1D0601"/><rect x="25" y="-40" width="8" height="22" rx="3" fill="#1D0601"/>
+    <rect x="-33" y="18" width="8" height="22" rx="3" fill="#1D0601"/><rect x="25" y="18" width="8" height="22" rx="3" fill="#1D0601"/>
+    <path d="M-12 -52 H12 Q28 -52 28 -34 V38 Q28 52 14 52 H-14 Q-28 52 -28 38 V-34 Q-28 -52 -12 -52 Z" fill="#FFFFFF" stroke="#1D0601" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M-21 -30 Q0 -36 21 -30 L17 -13 H-17 Z" fill="#E8EEF9" stroke="#1D0601" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M-17 24 H17 L20 37 Q0 42 -20 37 Z" fill="#E8EEF9" stroke="#1D0601" stroke-width="1.5" stroke-linejoin="round"/>
+    <rect x="-17" y="-9" width="34" height="29" rx="5" fill="none" stroke="#1D0601" stroke-width="1.5"/>
+  </g>
+</defs></svg>
+
+<main id="stage">
+
+<section class="slide s1" data-title="Training-free. 2nd place.">
+  <div class="one">
+    <div class="lock" data-in="a">
+      <span class="pill">KITScenes LongTail Challenge · World Modeling · NeurIPS 2026</span>
+      <div>
+        <h1>Training-free.<br><span data-key>2nd</span> place<span class="accent">.</span></h1>
+        <p class="say">No training at all. Only off-the-shelf models.</p>
+      </div>
+      <div class="meta">
+        <div class="by">by Szymon Ruciński · ETH Zurich / CSEM · PhD student</div>
+        <div>Team Sound &amp; Vision</div>
+        <div class="credit">Built on pretrained Wan 2.2, Alpamayo2-Super and OneAlign.</div>
+      </div>
+    </div>
+    <figure class="card focal gifcard hero" data-hero data-in="b">
+      <div class="gif six">
+        <img src="../assets/hero-six-camera.gif" width="960" height="416" alt="Six camera clips of one scene from our final submission">
+        <span class="tag c1">front left</span><span class="tag c2">front</span><span class="tag c3">front right</span>
+        <span class="tag r2 c1">rear left</span><span class="tag r2 c2">rear</span><span class="tag r2 c3">rear right</span>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<section class="slide s2" data-title="Six cameras must tell one story">
+  <div class="head" data-in="a"><span class="num">02 /</span><h2>Six cameras must tell one story</h2><span class="rule"></span></div>
+  <div class="one">
+    <div class="card focal draw hero" data-hero data-in="b">
+      <svg viewBox="0 0 1000 680" width="1000" height="680" role="img" aria-label="Schematic: a car seen from above with its six camera views. Five views turn the same way. The rear view turns the other way, so it disagrees.">
+        <text class="m" x="0" y="20">SCHEMATIC</text>
+        <path d="M459.4 244.3 L409.4 126.4 A232 232 0 0 1 590.6 126.4 L540.6 244.3 A104 104 0 0 0 459.4 244.3 Z" fill="#E8EEF9"/>
+        <path d="M562.6 256.9 L639.6 154.7 A232 232 0 0 1 730.3 311.7 L603.2 327.3 A104 104 0 0 0 562.6 256.9 Z" fill="#E8EEF9"/>
+        <path d="M603.2 352.7 L730.3 368.3 A232 232 0 0 1 639.6 525.3 L562.6 423.1 A104 104 0 0 0 603.2 352.7 Z" fill="#E8EEF9"/>
+        <path d="M540.6 435.7 L590.6 553.6 A232 232 0 0 1 409.4 553.6 L459.4 435.7 A104 104 0 0 0 540.6 435.7 Z" fill="#F4EFEA" stroke="#B8ADA4" stroke-width="2" stroke-dasharray="6 6" stroke-linejoin="round"/>
+        <path d="M437.4 423.1 L360.4 525.3 A232 232 0 0 1 269.7 368.3 L396.8 352.7 A104 104 0 0 0 437.4 423.1 Z" fill="#E8EEF9"/>
+        <path d="M396.8 327.3 L269.7 311.7 A232 232 0 0 1 360.4 154.7 L437.4 256.9 A104 104 0 0 0 396.8 327.3 Z" fill="#E8EEF9"/>
+        <use href="#car" transform="translate(500 340) scale(1.45)"/>
+        <path class="blue" stroke-width="5" d="M575.4 93.3 A258 258 0 0 0 424.6 93.3" marker-end="url(#ahb)"/>
+        <path class="blue" stroke-width="5" d="M751.4 282.0 A258 258 0 0 0 676.0 151.3" marker-end="url(#ahb)"/>
+        <path class="blue" stroke-width="5" d="M676.0 528.7 A258 258 0 0 0 751.4 398.0" marker-end="url(#ahb)"/>
+        <path class="ink" stroke-width="5" d="M575.4 586.7 A258 258 0 0 1 424.6 586.7" marker-end="url(#ah)"/>
+        <path class="blue" stroke-width="5" d="M248.6 398.0 A258 258 0 0 0 324.0 528.7" marker-end="url(#ahb)"/>
+        <path class="blue" stroke-width="5" d="M324.0 151.3 A258 258 0 0 0 248.6 282.0" marker-end="url(#ahb)"/>
+        <text class="L" x="500" y="52" text-anchor="middle">front</text>
+        <text class="L" x="760" y="172" text-anchor="start">front right</text>
+        <text class="L" x="760" y="524" text-anchor="start">rear right</text>
+        <text class="L" x="240" y="524" text-anchor="end">rear left</text>
+        <text class="L" x="240" y="172" text-anchor="end">front left</text>
+        <text x="500" y="650" text-anchor="middle"><tspan class="L">rear</tspan><tspan class="Lk" dx="14">disagrees</tspan></text>
+      </svg>
+    </div>
+    <p class="say" data-in="c">Each camera is generated separately. One can disagree.</p>
+  </div>
+</section>
+
+<section class="slide s3" data-title="Regenerate the camera that disagrees">
+  <div class="head" data-in="a"><span class="num">03 /</span><h2>Regenerate the camera that disagrees</h2><span class="rule"></span></div>
+  <div class="one">
+    <figure class="card focal gifcard hero" data-hero data-in="b">
+      <div class="cols"><span>Before</span><span>After · regenerated</span></div>
+      <div class="gif quad">
+        <img src="../assets/setc-vs-setd.gif" width="876" height="568" alt="One scene, front and rear camera: the earlier clip on the left, the regenerated clip on the right">
+        <span class="tag c1">front</span><span class="tag c2 d">front</span><span class="tag r2 c1">rear</span><span class="tag r2 c2 d">rear</span>
+      </div>
+    </figure>
+    <p class="say" data-in="c">The real past stays locked in 3 latent frames.</p>
+  </div>
+</section>
+
+<section class="slide s4" data-title="Quality gate: a new clip is never worse">
+  <div class="head" data-in="a"><span class="num">04 /</span><h2>Quality gate: a new clip is never worse</h2><span class="rule"></span></div>
+  <div class="one">
+    <div class="card focal bignum hero" data-hero data-in="b">
+      <span class="lab">Official PQ</span>
+      <b data-key>100.00</b>
+      <span class="sub">on all 7 scenario types</span>
+    </div>
+    <p class="say" data-in="c">319 clips passed the gate. 292 truly changed.</p>
+  </div>
+</section>
+
+<section class="slide s5" data-title="Pick the plan with the best expected MMS">
+  <div class="head" data-in="a"><span class="num">05 /</span><h2>Pick the plan with the best expected MMS</h2><span class="rule"></span></div>
+  <div class="one">
+    <div class="card focal draw hero" data-hero data-in="b">
+      <svg viewBox="0 0 1100 580" width="1100" height="580" role="img" aria-label="Schematic: nine candidate plans fan out ahead of the car. Eight are sampled plans and one, dashed, comes from our kinematic planner. One plan has the best expected MMS score and is picked.">
+        <text class="m" x="0" y="20">SCHEMATIC</text>
+        <g fill="none" stroke="#B8ADA4" stroke-width="3" stroke-linecap="round">
+          <path d="M196 290 C 406 290, 586 198, 760 70"/>
+          <path d="M196 290 C 406 290, 586 221, 762 125"/>
+          <path d="M196 290 C 406 290, 586 244, 765 180"/>
+          <path d="M196 290 C 406 290, 586 313, 767 345"/>
+          <path d="M196 290 C 406 290, 586 336, 765 400"/>
+          <path d="M196 290 C 406 290, 586 359, 762 455"/>
+          <path d="M196 290 C 406 290, 586 382, 760 510"/>
+        </g>
+        <path d="M196 290 C 406 290, 586 294, 770 300" fill="none" stroke="#1D0601" stroke-width="3.5" stroke-dasharray="10 9" stroke-linecap="round"/>
+        <path class="blue" stroke-width="6" d="M196 290 C 406 290, 586 267, 770 235"/>
+        <circle cx="770" cy="235" r="11" fill="#3A6BC0" stroke="#fff" stroke-width="3"/>
+        <use href="#car" transform="translate(104 290) rotate(90) scale(1.5)"/>
+        <text class="L" x="800" y="134">8 sampled plans</text>
+        <text class="Lk" x="800" y="244">best expected MMS</text>
+        <text class="L" x="800" y="310">our kinematic plan</text>
+      </svg>
+    </div>
+    <p class="say" data-in="c">Our simple kinematic planner joins eight sampled plans.</p>
+  </div>
+</section>
+
+<section class="slide s6" data-title="EMC×MMS rises to 3.640: 2nd place">
+  <div class="head" data-in="a"><span class="num">06 /</span><h2>EMC×MMS rises to 3.640: 2nd place</h2><span class="rule"></span></div>
+  <div class="one">
+    <div class="card focal draw hero" data-hero data-in="b">
+      <svg viewBox="0 0 1120 400" width="1120" height="400" role="img" aria-label="Official EMC×MMS: 2.880 before, for Set-C, and 3.640 after, for Set-D.">
+        <text class="m" x="0" y="20">OFFICIAL EMC×MMS</text>
+        <path d="M230 70h435.1a8 8 0 0 1 8 8v94a8 8 0 0 1-8 8h-435.1z" fill="#B8ADA4"/>
+        <path d="M230 230h552.0a8 8 0 0 1 8 8v114a8 8 0 0 1-8 8h-552.0z" fill="#3A6BC0"/>
+        <line x1="230" y1="52" x2="230" y2="378" stroke="#1D0601" stroke-width="2"/>
+        <text class="Lk" x="204" y="118" text-anchor="end">Before</text><text class="L" x="204" y="152" text-anchor="end">Set-C</text>
+        <text class="Lk" x="204" y="288" text-anchor="end">After</text><text class="L" x="204" y="322" text-anchor="end">Set-D</text>
+        <text class="num dim" x="699" y="148">2.880</text>
+        <text class="num" x="816" y="330">3.640</text>
+      </svg>
+    </div>
+    <div class="side" data-in="c">
+      <div class="tile medal"><span class="lab">KITScenes LongTail</span><b data-key>2nd</b><span>place · World Modeling</span></div>
+      <p class="say">EMC rose from 0.50 to 0.63.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide s7" data-title="Three ideas, no training at all">
+  <div class="head" data-in="a"><span class="num">07 /</span><h2>Three ideas, no training at all</h2><span class="rule"></span></div>
+  <div class="one">
+    <ol class="card focal recap hero" data-hero data-in="b">
+      <li>Regenerate what disagrees.</li>
+      <li>Never accept worse.</li>
+      <li>Pick the best plan.</li>
+    </ol>
+  </div>
+</section>
+
+</main>
+
+<aside id="hud" hidden></aside>
+
+<script type="text/markdown" id="notes-md">
+# Speaker notes: Set-D method video
+
+About 3 minutes in total (478 words). Advance with the right arrow or space. The same text, with timings, is in script.md. The mark " / " shows a short pause.
+
+Keys while presenting: N shows the notes of the current slide on screen (press N again to hide them before recording), R restarts the GIFs of the current slide from their first frame. The mouse pointer hides after 2 seconds without movement.
+
+## 01 · Training-free. 2nd place.
+
+Hi everyone. I am Szymon Ruciński, PhD student at ETH Zurich and CSEM, Team Sound and Vision. / Let me walk you through our training-free method for the KITScenes LongTail challenge, which got second place. / We did not train anything. We used only off-the-shelf models.
+
+## 02 · Six cameras must tell one story
+
+Let me first explain the task. For 400 rare driving scenes, we predict five seconds for six cameras, plus one planned trajectory. / The problem is that the six cameras must show one consistent drive. / So why do the cameras disagree? The reason is that each camera is generated separately. In real video, the yaw of front and rear has a correlation of about 0.9. In our first package, it was only 0.03 to 0.08 (our local measurement).
+
+## 03 · Regenerate the camera that disagrees
+
+So our first idea is to regenerate only the camera that disagrees. / In our earlier Set-C, we regenerated side and rear clips that were too slow, and 413 of those 416 clips are still in Set-D. / In Set-D, we regenerated front and rear clips where the yaw disagrees, but not Night scenes. / Why does this work? We lock three clean latent frames of the real past, so the new clip starts from the real scene and continues smoothly. / On our local proxy, failing scenes dropped from 236 to 134. This is local and optimistic, because the same proxy chose the scenes.
+
+## 04 · Quality gate: a new clip is never worse
+
+You might ask: what if the regenerated clip looks worse? / Our second idea is a quality gate, because quality ranks first. We score the new clip and the old clip with OneAlign, at one frame per second and on all frames. We keep the new clip only if its quality does not drop. / Why does it work? A worse clip is never accepted. / Of 460 generated clips, 319 passed the gate, and 292 clips are truly changed. / Official PQ stayed at 100.00.
+
+## 05 · Pick the plan with the best expected MMS
+
+Our third idea is the planned trajectory, because MMS scores it. / For each scene, we take eight plans from a pretrained planner and add one from our simple kinematic planner. / How do we choose? Each candidate gets a weighted expected MMS score against the other plans, with the kinematic plan weighted 1.5. We pick the candidate with the best expected MMS score. / Why does it work? The pick follows the MMS score itself. / Set-C and Set-D use the same 400 trajectories, so MMS is 5.81 for both.
+
+## 06 · EMC×MMS rises to 3.640: 2nd place
+
+Now, the results. / The trajectories are the same, so the whole gain from 2.880 to 3.640 comes from the videos: EMC goes from 0.50 to 0.63, in the rounded official figures. / That is second place.
+
+## 07 · Three ideas, no training at all
+
+In other words: three ideas, no training at all. / First, we regenerate the camera that disagrees. / Second, we never accept a clip that looks worse. / Third, we pick the plan with the best expected MMS score. / Thank you for watching, and I would also like to thank the organisers for this challenge.
+</script>
+
+<script>
+(() => {
+  const stage = document.getElementById('stage');
+  const hud = document.getElementById('hud');
+  const slides = [...stage.querySelectorAll('.slide')];
+  const q = new URLSearchParams(location.search);
+  const pad = n => String(n).padStart(2, '0');
+  const live = !q.has('check') && !q.has('print');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  slides.forEach((s, i) => {
+    const f = document.createElement('div');
+    f.className = 'foot';
+    f.innerHTML = `<b>${pad(i + 1)} / ${pad(slides.length)}</b>Sound &amp; Vision · KITScenes LongTail`;
+    const p = document.createElement('i');
+    p.className = 'prog';
+    p.style.setProperty('--p', (i + 1) / slides.length);
+    s.append(f, p);
+  });
+
+  const notes = document.getElementById('notes-md').textContent.split(/^## .*$/m).slice(1).map(t => t.trim());
+  function fillHud() {
+    const t = notes[cur] || '';
+    const words = t ? t.split(/\s+/).length : 0;
+    hud.innerHTML = `<div class="h"><span>Notes ${pad(cur + 1)} / ${pad(slides.length)}</span><span>${words} words · about ${Math.round(words / 2.5)} s · N hide · R restart GIFs</span></div><p></p>`;
+    hud.lastChild.textContent = t;
+  }
+
+  let cur = 0, timer = 0;
+  function settle() {
+    clearTimeout(timer);
+    slides.forEach(s => s.classList.remove('enter', 'leave'));
+  }
+  function show(i, { animate = false, push = true } = {}) {
+    const prev = cur;
+    cur = Math.max(0, Math.min(slides.length - 1, i));
+    settle();
+    slides.forEach((s, k) => s.classList.toggle('on', k === cur));
+    if (animate && live && !still && prev !== cur) {
+      slides[prev].classList.add('leave');
+      slides[cur].classList.add('enter');
+      timer = setTimeout(settle, 460);
+    }
+    if (push) history.replaceState(null, '', `?slide=${cur + 1}`);
+    if (!hud.hidden) fillHud();
+  }
+  function fit() {
+    const k = Math.min(innerWidth / 1920, innerHeight / 1080);
+    stage.style.transform = `translate(-50%, -50%) scale(${k})`;
+  }
+  function restartGifs() {
+    slides[cur].querySelectorAll('.gif img').forEach(img => {
+      const src = img.getAttribute('src');
+      img.removeAttribute('src');
+      img.setAttribute('src', src);
+    });
+  }
+
+  if (q.has('print')) {
+    document.body.classList.add('print');
+    return;
+  }
+  fit();
+  addEventListener('resize', fit);
+  show((parseInt(q.get('slide'), 10) || 1) - 1, { push: false });
+
+  if (live) {
+    addEventListener('keydown', e => {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      const k = e.key;
+      if (['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'Enter'].includes(k)) { e.preventDefault(); show(cur + 1, { animate: true }); }
+      else if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].includes(k)) { e.preventDefault(); show(cur - 1, { animate: true }); }
+      else if (k === 'Home') show(0, { animate: true });
+      else if (k === 'End') show(slides.length - 1, { animate: true });
+      else if (k === 'r' || k === 'R') restartGifs();
+      else if (k === 'n' || k === 'N') { hud.hidden = !hud.hidden; if (!hud.hidden) fillHud(); }
+    });
+    let idle = 0;
+    const wake = () => {
+      document.body.classList.remove('idle');
+      clearTimeout(idle);
+      idle = setTimeout(() => document.body.classList.add('idle'), 2000);
+    };
+    addEventListener('mousemove', wake);
+    wake();
+  }
+
+  if (q.has('check')) document.fonts.ready.then(() => {
+    const bad = [], words = [];
+    const name = el => el.tagName.toLowerCase() + (el.className && el.className.baseVal === undefined ? '.' + String(el.className).split(' ').join('.') : '');
+    slides.forEach((s, i) => {
+      show(i, { push: false });
+      const R = stage.getBoundingClientRect(), k = R.width / 1920;
+      const px = r => [r.left - R.left, r.top - R.top, r.right - R.left, r.bottom - R.top].map(v => Math.round(v / k));
+      const footTop = s.querySelector('.foot').getBoundingClientRect().top;
+      s.querySelectorAll('*').forEach(el => {
+        if ((el.closest('svg') && el.tagName !== 'svg') || el.closest('.foot') || el.matches('.prog')) return;
+        const r = el.getBoundingClientRect();
+        if (!r.width || !r.height) return;
+        if (r.left < R.left - 1 || r.top < R.top - 1 || r.right > R.right + 1 || r.bottom > R.bottom + 1) bad.push(`s${i + 1} off-canvas ${name(el)} ${px(r)}`);
+        else if (r.bottom > footTop + 1) bad.push(`s${i + 1} hits-footer ${name(el)} ${px(r)}`);
+        else if (el.matches('.card, .tile, .say, .lock, svg, .gif') && (r.left < R.left + 95 * k || r.right > R.right - 95 * k)) bad.push(`s${i + 1} outside margins ${name(el)} ${px(r)}`);
+        const box = el.parentElement.closest('.card, .tile, .recap li, .one > *');
+        if (box) {
+          const b = box.getBoundingClientRect();
+          if (r.left < b.left - 1 || r.right > b.right + 1 || r.top < b.top - 1 || r.bottom > b.bottom + 1) bad.push(`s${i + 1} spills ${name(el)} out of ${name(box)} ${px(r)} vs ${px(b)}`);
+        }
+      });
+      s.querySelectorAll('svg text').forEach(el => {
+        const r = el.getBoundingClientRect(), b = el.closest('svg').getBoundingClientRect();
+        if (r.width && (r.left < b.left - 1 || r.right > b.right + 1 || r.top < b.top - 7 || r.bottom > b.bottom + 7)) bad.push(`s${i + 1} svg text clipped "${el.textContent.trim().slice(0, 24)}" ${px(r)} vs ${px(b)}`);
+      });
+      s.querySelectorAll('*').forEach(el => {
+        if (el.closest('.foot') || ![...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim())) return;
+        const g = el.closest('svg'), vb = g && g.viewBox.baseVal.width;
+        const size = parseFloat(getComputedStyle(el).fontSize) * (vb ? g.getBoundingClientRect().width / k / vb : 1);
+        if (size < 15.95) bad.push(`s${i + 1} text under 16 px (${size.toFixed(1)}) "${el.textContent.trim().slice(0, 24)}"`);
+      });
+      const h = s.querySelector('h1, h2'), hw = h.innerText.trim().split(/\s+/).length, rule = s.querySelector('.head .rule');
+      if (hw > 8) bad.push(`s${i + 1} headline has ${hw} words, limit 8`);
+      if (rule && rule.getBoundingClientRect().width < 24 * k) bad.push(`s${i + 1} headline fills the whole line`);
+      let n = 0;
+      s.querySelectorAll('p, li').forEach(el => { n += el.textContent.trim().split(/\s+/).filter(w => /[A-Za-z0-9]/.test(w)).length; });
+      words.push(n);
+      if (n > 11) bad.push(`s${i + 1} has ${n} words of body text, limit about 10`);
+      s.querySelectorAll('.gif').forEach(el => {
+        const r = px(el.getBoundingClientRect());
+        if (r[2] > 1500 && r[3] > 850) bad.push(`s${i + 1} GIF in bottom-right corner ${r}`);
+      });
+      const one = s.querySelectorAll('[data-hero]').length;
+      if (one !== 1) bad.push(`s${i + 1} has ${one} hero elements, expected 1`);
+      s.querySelectorAll('[data-key]').forEach(el => {
+        const r = px(el.getBoundingClientRect());
+        if (r[2] > 1500 && r[3] > 850) bad.push(`s${i + 1} key number in bottom-right corner "${el.textContent.trim()}" ${r}`);
+      });
+    });
+    bad.push(`slides=${slides.length}`, `formulas=${document.querySelectorAll('[data-tex], .katex').length}`,
+      `notes=${notes.length}`, `words=${words.join('/')}`, `hud=${hud.hidden ? 'hidden' : 'VISIBLE'}`, `animating=${document.querySelectorAll('.enter, .leave').length}`);
+    document.title = 'CHECK ' + bad.join(' || ');
+  });
+})();
+</script>
+</body>
+</html>

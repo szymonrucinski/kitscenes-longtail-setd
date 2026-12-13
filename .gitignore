@@ -1,0 +1,14 @@
+*.mp4
+*.zip
+*.npz
+*.safetensors
+*.pt
+*.ckpt
+*.out
+*.log
+!docs/setd_validate.log
+__pycache__/
+.venv/
+.DS_Store
+budget.json
+logs/
