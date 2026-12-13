@@ -1,4 +1,4 @@
-"""Build Set-C: the S1b videos.zip with the regenerated side and rear clips swapped in.
+"""Build the base package: the first videos.zip with the regenerated side and rear clips swapped in.
 
 usage: package_wave1.py --s1b-zip Z --repl repl.json --traj T --out DIR --name NAME
 repl.json: {"<sid>/<cam>": "/abs/path/to/new.mp4", ...}  (front clips are refused)

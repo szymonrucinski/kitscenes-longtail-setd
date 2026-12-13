@@ -1,4 +1,4 @@
-"""Build Set-D: the Set-C videos.zip with the kept clips replaced, and the Set-C trajectories unchanged.
+"""Build the final package: the base videos.zip with the kept clips replaced, and the base trajectories unchanged.
 
 usage: python build.py REPL.json OUTDIR
 """

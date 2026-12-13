@@ -3,9 +3,9 @@
   pick        one of the 8 model samples per scenario, with a first-point rule that follows a roll-back
   straighten  blend a pick towards its chord until its tortuosity is at most 1.0599
 
-  python setb.py straighten PICK.jsonl OUT.jsonl
-  python setb.py value DATA ROWS
-  python setb.py expect DATA ROWS
+  python straighten.py straighten PICK.jsonl OUT.jsonl
+  python straighten.py value DATA ROWS
+  python straighten.py expect DATA ROWS
 """
 import argparse, hashlib, json, re, sys, warnings
 from pathlib import Path

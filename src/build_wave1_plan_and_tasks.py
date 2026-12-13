@@ -1,4 +1,4 @@
-"""Build the frozen test plan and the Set-C task lists.
+"""Build the frozen test plan and the task lists for the side and rear clips.
 
 Writes to $KIT_ROOT/iter/wave1/:
   plan_frozen.jsonl      400-line test plan, used to write the text prompts
@@ -96,9 +96,9 @@ def main():
     order = [sc["sid"] for sc in meta_test]
     ec_meta = EC.load_meta(str(ITER / "meta/test_meta.jsonl"))
     params = json.load(open(Path(__file__).resolve().parent / "params_allval.json"))
-    flow = dict(np.load(ITER / "flows/test_s1b_videos_flow.npz"))
+    flow = dict(np.load(ITER / "flows/test_base_videos_flow.npz"))
     past_flow = dict(np.load(ITER / "flows/test_past_flow.npz"))
-    s1b = EC.load_jsonl_traj(str(ITER / "cal/s1b_trajectories.jsonl"))
+    s1b = EC.load_jsonl_traj(str(ITER / "cal/base_trajectories.jsonl"))
     s2d = EC.load_jsonl_traj(str(ITER / "cal/s2d_trajectories.jsonl"))
     alpa_test = PK.load_alpa("test")
 

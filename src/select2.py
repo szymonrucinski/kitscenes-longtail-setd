@@ -10,9 +10,9 @@ FW = Path(os.environ["KIT_WIN"]) / "fw"; R = Path(os.environ["KIT_ROOT"]); ITER 
 import emc_calibrated as EC
 ev = json.load(open(FW / "out/eval_pilot_full0_full1_full2.json")); keep = set(ev["keep"])
 meta = EC.load_meta(str(ITER / "meta/test_meta.jsonl")); sids = sorted(meta)
-past_fl = dict(np.load(ITER / "flows/test_past_flow.npz")); s1b_fl = dict(np.load(ITER / "flows/test_s1b_videos_flow.npz"))
+past_fl = dict(np.load(ITER / "flows/test_past_flow.npz")); s1b_fl = dict(np.load(ITER / "flows/test_base_videos_flow.npz"))
 s0 = dict(np.load(ITER / "wave1/gen/H21c_s0/flow.npz")); s1 = dict(np.load(ITER / "wave1/gen/H21c_s1/flow.npz"))
-pick = json.load(open(Path(__file__).resolve().parent / "setc_pick416.json")); r0 = dict(s1b_fl)
+pick = json.load(open(Path(__file__).resolve().parent / "pick416.json")); r0 = dict(s1b_fl)
 for k, p in pick.items(): r0[k] = s0[k] if "H21c_s0" in p else s1[k]
 allc = []
 for t in ("pilot", "full0", "full1", "full2"):

@@ -1,19 +1,57 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="502" viewBox="0 0 960 502" font-family="IBM Plex Sans, Inter, Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="Training-free pipeline: S1b base, Set-C side and rear regeneration, Set-D front and rear regeneration from the real past, OneAlign never-worse gate and expected-MMS trajectory pick">
-<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5B6474"/></marker>
-<marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F5FBF"/></marker></defs>
-<rect x="0.5" y="0.5" width="959" height="501" rx="16" fill="#FCFAF7" stroke="#E6E1D8"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="330" viewBox="0 0 960 330" font-family="IBM Plex Sans, Inter, Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="Training-free pipeline in five steps: yaw check, single-camera regeneration from the real past, OneAlign never-worse gate, expected-MMS trajectory pick, and package. Result: PQ 100.00, EMC 0.63, MMS 5.81, EMC times MMS 3.640, 2nd place.">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5B6474"/></marker></defs>
+<rect x="0.5" y="0.5" width="959" height="329" rx="16" fill="#FCFAF7" stroke="#E6E1D8"/>
 <text x="32" y="42" font-size="20" font-weight="700" fill="#1D2433" text-anchor="start">Training-free pipeline</text>
-<text x="928" y="42" font-size="13" font-weight="400" fill="#5B6474" text-anchor="end">pretrained weights as-is, nothing trained</text>
-<rect x="32" y="70" width="280" height="174" rx="12" fill="#FFFFFF" stroke="#D9D3C7" stroke-width="1.2"/>
-<circle cx="60" cy="98" r="13" fill="#1D2433"/><text x="60" y="103" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
-<text x="82" y="103" font-size="16" font-weight="700" fill="#1D2433" text-anchor="start">S1b base package</text><text x="50" y="132" font-size="13" font-weight="400" fill="#1D2433" text-anchor="start">2,400 clips from Wan 2.2</text><text x="50" y="151" font-size="13" font-weight="400" fill="#1D2433" text-anchor="start">TI2V-5B, started from the</text><text x="50" y="170" font-size="13" font-weight="400" fill="#1D2433" text-anchor="start">last past frame</text><text x="50" y="189" font-size="13" font-weight="400" fill="#1D2433" text-anchor="start">light unsharp mask (0.3)</text><rect x="340" y="70" width="280" height="174" rx="12" fill="#FFFFFF" stroke="#D9D3C7" stroke-width="1.2"/>
-<circle cx="368" cy="98" r="13" fill="#1D2433"/><text x="368" y="103" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
-<text x="390" y="103" font-size="16" font-weight="700" fill="#1D2433" text-anchor="start">Set-C</text><text x="358" y="132" font-size="13" font-weight="400" fill="#1D2433" text-anchor="start">416 slow side and rear</text><text x="358" y="151" font-size="13" font-weight="400" fill="#1D2433" text-anchor="start">clips regenerated</text><text x="358" y="170" font-size="13" font-weight="400" fill="#1D2433" text-anchor="start">trajectory fixes T1 + R3</text><rect x="358" y="208" width="150" height="24" rx="12" fill="#ECE8E0"/><text x="433" y="225" font-size="12.5" font-weight="700" fill="#1D2433" text-anchor="middle">EMC × MMS 2.880</text><rect x="648" y="70" width="280" height="174" rx="12" fill="#EEF4FD" stroke="#1F5FBF" stroke-width="2"/>
-<circle cx="676" cy="98" r="13" fill="#1F5FBF"/><text x="676" y="103" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
-<text x="698" y="103" font-size="16" font-weight="700" fill="#1F5FBF" text-anchor="start">Set-D (final)</text><text x="666" y="132" font-size="13" font-weight="400" fill="#1D2433" text-anchor="start">front or rear regenerated</text><text x="666" y="151" font-size="13" font-weight="400" fill="#1D2433" text-anchor="start">where the yaw disagrees</text><text x="666" y="170" font-size="13" font-weight="400" fill="#1D2433" text-anchor="start">real past locked in</text><text x="666" y="189" font-size="13" font-weight="400" fill="#1D2433" text-anchor="start">3 clean latent frames</text><rect x="666" y="208" width="150" height="24" rx="12" fill="#1F5FBF"/><text x="741" y="225" font-size="12.5" font-weight="700" fill="#FFFFFF" text-anchor="middle">EMC × MMS 3.640</text><line x1="316" y1="157" x2="334" y2="157" stroke="#5B6474" stroke-width="2" marker-end="url(#ah)"/>
-<line x1="624" y1="157" x2="642" y2="157" stroke="#5B6474" stroke-width="2" marker-end="url(#ah)"/><rect x="32" y="290" width="438" height="118" rx="12" fill="#FFFFFF" stroke="#D9D3C7" stroke-width="1.2" stroke-dasharray="5 4"/>
-<text x="50" y="318" font-size="15" font-weight="700" fill="#1D2433" text-anchor="start">Expected-MMS trajectory pick</text><text x="50" y="342" font-size="12.5" font-weight="400" fill="#1D2433" text-anchor="start">8 Alpamayo2-Super plans + 1 kinematic plan</text><text x="50" y="360" font-size="12.5" font-weight="400" fill="#1D2433" text-anchor="start">Each plan is scored by weighted expected MMS</text><text x="50" y="378" font-size="12.5" font-weight="400" fill="#1D2433" text-anchor="start">against the others; ours has weight 1.5</text><text x="50" y="396" font-size="12.5" font-weight="400" fill="#1D2433" text-anchor="start">Set-C and Set-D ship the same 400 trajectories</text><line x1="400" y1="288" x2="400" y2="250" stroke="#1F5FBF" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#ab)"/><rect x="490" y="290" width="438" height="118" rx="12" fill="#FFFFFF" stroke="#D9D3C7" stroke-width="1.2" stroke-dasharray="5 4"/>
-<text x="508" y="318" font-size="15" font-weight="700" fill="#1D2433" text-anchor="start">OneAlign never-worse gate</text><text x="508" y="342" font-size="12.5" font-weight="400" fill="#1D2433" text-anchor="start">A new clip is kept only if its PQ is not lower</text><text x="508" y="360" font-size="12.5" font-weight="400" fill="#1D2433" text-anchor="start">at 1 fps and on all 25 frames</text><text x="508" y="378" font-size="12.5" font-weight="400" fill="#1D2433" text-anchor="start">Set-C: 416 of 416 kept</text><text x="508" y="396" font-size="12.5" font-weight="400" fill="#1D2433" text-anchor="start">Set-D: 319 of 460 kept, 292 truly changed</text><line x1="560" y1="288" x2="560" y2="250" stroke="#1F5FBF" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#ab)"/><line x1="788" y1="288" x2="788" y2="250" stroke="#1F5FBF" stroke-width="1.8" stroke-dasharray="4 3" marker-end="url(#ab)"/><rect x="32" y="432" width="896" height="44" rx="10" fill="#1D2433"/>
-<text x="52" y="460" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="start">Final package</text>
-<text x="176" y="460" font-size="13.5" font-weight="400" fill="#FFFFFF" text-anchor="start">2,400 clips = 1,695 S1b + 413 Set-C + 292 Set-D · PQ 100.00 · EMC 0.63 · MMS 5.81</text>
+<text x="928" y="42" font-size="13" font-weight="400" fill="#5B6474" text-anchor="end">pretrained weights as released, nothing trained</text>
+<rect x="32" y="70" width="172" height="176" rx="12" fill="#FFFFFF" stroke="#D9D3C7" stroke-width="1.2"/>
+<circle cx="56" cy="98" r="13" fill="#1D2433"/>
+<text x="56" y="103" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">1</text>
+<text x="78" y="103" font-size="15" font-weight="700" fill="#1D2433" text-anchor="start">Check yaw</text>
+<text x="46" y="134" font-size="12.5" font-weight="400" fill="#1D2433" text-anchor="start">Optical flow gives the</text>
+<text x="46" y="153" font-size="12.5" font-weight="400" fill="#1D2433" text-anchor="start">front and rear yaw.</text>
+<text x="46" y="172" font-size="12.5" font-weight="400" fill="#1D2433" text-anchor="start">Scenes where they</text>
+<text x="46" y="191" font-size="12.5" font-weight="400" fill="#1D2433" text-anchor="start">disagree are flagged.</text>
+<text x="46" y="210" font-size="12.5" font-weight="400" fill="#1D2433" text-anchor="start">No labels. Night is</text>
+<text x="46" y="229" font-size="12.5" font-weight="400" fill="#1D2433" text-anchor="start">skipped.</text>
+<line x1="205" y1="158" x2="212" y2="158" stroke="#5B6474" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="213" y="70" width="172" height="176" rx="12" fill="#FFFFFF" stroke="#D9D3C7" stroke-width="1.2"/>
+<circle cx="237" cy="98" r="13" fill="#1D2433"/>
+<text x="237" y="103" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">2</text>
+<text x="259" y="103" font-size="15" font-weight="700" fill="#1D2433" text-anchor="start">Regenerate</text>
+<text x="227" y="134" font-size="12.5" font-weight="400" fill="#1D2433" text-anchor="start">Wan 2.2 TI2V-5B redraws</text>
+<text x="227" y="153" font-size="12.5" font-weight="400" fill="#1D2433" text-anchor="start">one camera. 3 real past</text>
+<text x="227" y="172" font-size="12.5" font-weight="400" fill="#1D2433" text-anchor="start">frames, interpolated to 9,</text>
+<text x="227" y="191" font-size="12.5" font-weight="400" fill="#1D2433" text-anchor="start">are locked as 3 clean</text>
+<text x="227" y="210" font-size="12.5" font-weight="400" fill="#1D2433" text-anchor="start">latent frames.</text>
+<line x1="386" y1="158" x2="393" y2="158" stroke="#5B6474" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="394" y="70" width="172" height="176" rx="12" fill="#FFFFFF" stroke="#D9D3C7" stroke-width="1.2"/>
+<circle cx="418" cy="98" r="13" fill="#1D2433"/>
+<text x="418" y="103" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">3</text>
+<text x="440" y="103" font-size="15" font-weight="700" fill="#1D2433" text-anchor="start">Gate</text>
+<text x="408" y="134" font-size="12.5" font-weight="400" fill="#1D2433" text-anchor="start">OneAlign must not drop</text>
+<text x="408" y="153" font-size="12.5" font-weight="400" fill="#1D2433" text-anchor="start">at 1 fps or on all 25</text>
+<text x="408" y="172" font-size="12.5" font-weight="400" fill="#1D2433" text-anchor="start">frames. 319 of 460</text>
+<text x="408" y="191" font-size="12.5" font-weight="400" fill="#1D2433" text-anchor="start">regenerated clips pass,</text>
+<text x="408" y="210" font-size="12.5" font-weight="400" fill="#1D2433" text-anchor="start">median margin +3.37.</text>
+<line x1="567" y1="158" x2="574" y2="158" stroke="#5B6474" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="575" y="70" width="172" height="176" rx="12" fill="#FFFFFF" stroke="#D9D3C7" stroke-width="1.2"/>
+<circle cx="599" cy="98" r="13" fill="#1D2433"/>
+<text x="599" y="103" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">4</text>
+<text x="621" y="103" font-size="15" font-weight="700" fill="#1D2433" text-anchor="start">Pick the plan</text>
+<text x="589" y="134" font-size="12.5" font-weight="400" fill="#1D2433" text-anchor="start">8 Alpamayo2-Super plans</text>
+<text x="589" y="153" font-size="12.5" font-weight="400" fill="#1D2433" text-anchor="start">and 1 kinematic plan.</text>
+<text x="589" y="172" font-size="12.5" font-weight="400" fill="#1D2433" text-anchor="start">Highest weighted</text>
+<text x="589" y="191" font-size="12.5" font-weight="400" fill="#1D2433" text-anchor="start">expected MMS wins.</text>
+<line x1="748" y1="158" x2="755" y2="158" stroke="#5B6474" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="756" y="70" width="172" height="176" rx="12" fill="#EEF4FD" stroke="#1F5FBF" stroke-width="2"/>
+<circle cx="780" cy="98" r="13" fill="#1F5FBF"/>
+<text x="780" y="103" font-size="13" font-weight="700" fill="#FFFFFF" text-anchor="middle">5</text>
+<text x="802" y="103" font-size="15" font-weight="700" fill="#1F5FBF" text-anchor="start">Package</text>
+<text x="770" y="134" font-size="12.5" font-weight="400" fill="#1D2433" text-anchor="start">2,400 videos and 400</text>
+<text x="770" y="153" font-size="12.5" font-weight="400" fill="#1D2433" text-anchor="start">trajectories. The format</text>
+<text x="770" y="172" font-size="12.5" font-weight="400" fill="#1D2433" text-anchor="start">validator reports</text>
+<text x="770" y="191" font-size="12.5" font-weight="400" fill="#1D2433" text-anchor="start">0 errors, 0 warnings.</text>
+<rect x="32" y="266" width="896" height="44" rx="10" fill="#1D2433"/>
+<text x="52" y="294" font-size="14" font-weight="700" fill="#FFFFFF" text-anchor="start">Official result</text>
+<text x="176" y="294" font-size="13.5" font-weight="400" fill="#FFFFFF" text-anchor="start">PQ 100.00 · EMC 0.63 · MMS 5.81 · EMC × MMS 3.640 · 2nd place</text>
 </svg>

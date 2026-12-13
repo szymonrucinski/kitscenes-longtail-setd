@@ -1,4 +1,4 @@
-"""Build S1b: pick one clip per (scenario, camera) from candidate dirs and write the zip and trajectory jsonl.
+"""Build the first package: pick one clip per (scenario, camera) from candidate dirs and write the zip and trajectory jsonl.
 
 Every candidate must pass the scene, continuity, cut and motion gates. Among passing candidates the higher
 PQ wins. Trajectories come from --plan with the first-point guard, or constant velocity without it.

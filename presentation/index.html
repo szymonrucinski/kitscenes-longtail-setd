@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Set-D method deck · Sound &amp; Vision</title>
+<title>Method deck · Sound &amp; Vision</title>
 <style>
 
 @font-face { font-family: 'IBM Plex Mono'; font-style: normal; font-weight: 400; font-display: swap; src: url(fonts/plex-mono-400-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
@@ -262,7 +262,7 @@ body.print #hud { display: none; }
   <div class="one">
     <figure class="card focal gifcard hero" data-hero data-in="b">
       <div class="gif">
-        <img src="../assets/setc-vs-setd.gif" width="608" height="428" alt="One scene, front and rear camera: the earlier clip on the left, the regenerated clip on the right">
+        <img src="../assets/before-after.gif" width="608" height="428" alt="One scene, front and rear camera: the original clip on the left, the regenerated clip on the right">
       </div>
     </figure>
     <p class="say" data-in="c">The real past stays locked in 3 latent frames.</p>
@@ -309,24 +309,23 @@ body.print #hud { display: none; }
   </div>
 </section>
 
-<section class="slide s6" data-title="EMC×MMS rises to 3.640: 2nd place">
-  <div class="head" data-in="a"><span class="num">06 /</span><h2>EMC×MMS rises to 3.640: 2nd place</h2><span class="rule"></span></div>
+<section class="slide s6" data-title="EMC×MMS 3.640: 2nd place">
+  <div class="head" data-in="a"><span class="num">06 /</span><h2>EMC×MMS 3.640: 2nd place</h2><span class="rule"></span></div>
   <div class="one">
     <div class="card focal draw hero" data-hero data-in="b">
-      <svg viewBox="0 0 1120 400" width="1120" height="400" role="img" aria-label="Official EMC×MMS: 2.880 before, for Set-C, and 3.640 after, for Set-D.">
-        <text class="m" x="0" y="20">OFFICIAL EMC×MMS</text>
-        <path d="M230 70h435.1a8 8 0 0 1 8 8v94a8 8 0 0 1-8 8h-435.1z" fill="#B8ADA4"/>
-        <path d="M230 230h552.0a8 8 0 0 1 8 8v114a8 8 0 0 1-8 8h-552.0z" fill="#3A6BC0"/>
-        <line x1="230" y1="52" x2="230" y2="378" stroke="#1D0601" stroke-width="2"/>
-        <text class="Lk" x="204" y="118" text-anchor="end">Before</text><text class="L" x="204" y="152" text-anchor="end">Set-C</text>
-        <text class="Lk" x="204" y="288" text-anchor="end">After</text><text class="L" x="204" y="322" text-anchor="end">Set-D</text>
-        <text class="num dim" x="699" y="148">2.880</text>
-        <text class="num" x="816" y="330">3.640</text>
+      <svg viewBox="0 0 1120 400" width="1120" height="400" role="img" aria-label="Official scores: PQ 100.00, EMC 0.63, MMS 5.81, and EMC×MMS 3.640.">
+        <text class="m" x="0" y="20">OFFICIAL SCORES</text>
+        <text class="L" x="0" y="96">PQ</text><text class="num dim" x="0" y="170">100.00</text>
+        <text class="L" x="400" y="96">EMC</text><text class="num dim" x="400" y="170">0.63</text>
+        <text class="L" x="800" y="96">MMS</text><text class="num dim" x="800" y="170">5.81</text>
+        <line x1="0" y1="214" x2="1120" y2="214" stroke="#B8ADA4" stroke-width="2"/>
+        <text class="Lk" x="0" y="268">EMC×MMS</text>
+        <text class="num" x="0" y="372" fill="#3A6BC0">3.640</text>
       </svg>
     </div>
     <div class="side" data-in="c">
       <div class="tile medal"><span class="lab">KITScenes LongTail</span><b data-key>2nd</b><span>place · World Modeling</span></div>
-      <p class="say">EMC rose from 0.50 to 0.63.</p>
+      <p class="say">EMC 0.63 and MMS 5.81.</p>
     </div>
   </div>
 </section>
@@ -347,9 +346,9 @@ body.print #hud { display: none; }
 <aside id="hud" hidden></aside>
 
 <script type="text/markdown" id="notes-md">
-# Speaker notes: Set-D method video
+# Speaker notes: method video
 
-About 3 minutes in total (478 words). Advance with the right arrow or space. The same text, with timings, is in script.md. The mark " / " shows a short pause.
+About 3 minutes in total (426 words). Advance with the right arrow or space. The same text, with timings, is in script.md. The mark " / " shows a short pause.
 
 Keys while presenting: N shows the notes of the current slide on screen (press N again to hide them before recording), R restarts the GIFs of the current slide from their first frame. The mouse pointer hides after 2 seconds without movement.
 
@@ -359,23 +358,23 @@ Hi everyone. I am Szymon Ruciński, PhD student at ETH Zurich and CSEM, Team Sou
 
 ## 02 · Six cameras must tell one story
 
-Let me first explain the task. For 400 rare driving scenes, we predict five seconds for six cameras, plus one planned trajectory. / The problem is that the six cameras must show one consistent drive. / So why do the cameras disagree? The reason is that each camera is generated separately. In real video, the yaw of front and rear has a correlation of about 0.9. In our first package, it was only 0.03 to 0.08 (our local measurement).
+Let me first explain the task. For 400 rare driving scenes, we predict five seconds for six cameras, plus one planned trajectory. / The problem is that the six cameras must show one consistent drive. / So why do the cameras disagree? The reason is that each camera is generated separately. In real video, the yaw of front and rear has a correlation of about 0.9. In our generated clips, it was only 0.03 to 0.08 before regeneration (our local measurement).
 
 ## 03 · Regenerate the camera that disagrees
 
-So our first idea is to regenerate only the camera that disagrees. / In our earlier Set-C, we regenerated side and rear clips that were too slow, and 413 of those 416 clips are still in Set-D. / In Set-D, we regenerated front and rear clips where the yaw disagrees, but not Night scenes. / Why does this work? We lock three clean latent frames of the real past, so the new clip starts from the real scene and continues smoothly. / On our local proxy, failing scenes dropped from 236 to 134. This is local and optimistic, because the same proxy chose the scenes.
+So our first idea is to regenerate only the camera that disagrees. / Optical flow gives us the yaw of the front and rear clips, so we need no labels. We skip Night scenes. / Why does this work? We lock three clean latent frames of the real past, so the new clip starts from the real scene and continues smoothly.
 
 ## 04 · Quality gate: a new clip is never worse
 
-You might ask: what if the regenerated clip looks worse? / Our second idea is a quality gate, because quality ranks first. We score the new clip and the old clip with OneAlign, at one frame per second and on all frames. We keep the new clip only if its quality does not drop. / Why does it work? A worse clip is never accepted. / Of 460 generated clips, 319 passed the gate, and 292 clips are truly changed. / Official PQ stayed at 100.00.
+You might ask: what if the regenerated clip looks worse? / Our second idea is a quality gate, because quality ranks first. We score the new clip and the old clip with OneAlign, at one frame per second and on all frames. We keep the new clip only if its quality does not drop. / Why does it work? A worse clip is never accepted. / Of 460 regenerated clips, 319 passed the gate, and 292 clips are truly changed. / Official PQ is 100.00.
 
 ## 05 · Pick the plan with the best expected MMS
 
-Our third idea is the planned trajectory, because MMS scores it. / For each scene, we take eight plans from a pretrained planner and add one from our simple kinematic planner. / How do we choose? Each candidate gets a weighted expected MMS score against the other plans, with the kinematic plan weighted 1.5. We pick the candidate with the best expected MMS score. / Why does it work? The pick follows the MMS score itself. / Set-C and Set-D use the same 400 trajectories, so MMS is 5.81 for both.
+Our third idea is the planned trajectory, because MMS scores it. / For each scene, we take eight plans from a pretrained planner and add one from our simple kinematic planner. / How do we choose? Each candidate gets a weighted expected MMS score against the other plans, with the kinematic plan weighted 1.5. We pick the candidate with the best expected MMS score. / Why does it work? The pick follows the MMS score itself. / The official MMS is 5.81.
 
-## 06 · EMC×MMS rises to 3.640: 2nd place
+## 06 · EMC×MMS 3.640: 2nd place
 
-Now, the results. / The trajectories are the same, so the whole gain from 2.880 to 3.640 comes from the videos: EMC goes from 0.50 to 0.63, in the rounded official figures. / That is second place.
+Now, the results. / PQ is 100.00 on all seven scenario types. EMC is 0.63 and MMS is 5.81, and EMC times MMS is 3.640. The EMC value is rounded. / That is second place.
 
 ## 07 · Three ideas, no training at all
 

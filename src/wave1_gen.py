@@ -1,4 +1,4 @@
-"""Set-C generator for the side and rear clips: Wan 2.2 TI2V-5B with the real past locked in 3 latent frames.
+"""Generator for the side and rear clips: Wan 2.2 TI2V-5B with the real past locked in 3 latent frames.
 
 Settings as fw_gen.py. Rain and Snow use 20 steps, the other types 15. Front clips are refused.
 """

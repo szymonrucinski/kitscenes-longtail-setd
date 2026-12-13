@@ -12,7 +12,7 @@ import numpy as np
 import emc
 import emc_calibrated as EC
 import mms_official as MO
-import setb as SB
+import straighten as SB
 
 
 R = Path(os.environ["KIT_ROOT"])

@@ -1,4 +1,4 @@
-"""Set-D generator: Wan 2.2 TI2V-5B with the real past locked in 3 latent frames.
+"""Generator for the front and rear clips: Wan 2.2 TI2V-5B with the real past locked in 3 latent frames.
 
 Settings: bf16, 9 past frames at 24 fps locked at timestep 0, cfg 5.0, 896x576, unsharp mask 0.3,
 libx264 yuv420p CRF 23 at 876x568, 25 frames at 5 fps. Resumable: existing valid clips are skipped.

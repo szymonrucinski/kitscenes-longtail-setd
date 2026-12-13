@@ -1,4 +1,4 @@
-"""Pick (scene, camera) pairs to regenerate: Set-C scenes whose front and rear yaw disagree.
+"""Pick (scene, camera) pairs to regenerate: scenes whose front and rear yaw disagree.
 A straight segment votes 1 for the camera with the larger absolute yaw. A turning segment votes 0.5 for each camera, so a tie goes to front. Uses no labels.
 
 usage: python select_fr.py OUTDIR NPILOT
@@ -11,9 +11,9 @@ OUT = Path(sys.argv[1]); OUT.mkdir(parents=True, exist_ok=True); NP = int(sys.ar
 R = Path(os.environ["KIT_ROOT"]); ITER = R / "iter"
 import emc_calibrated as EC
 meta = EC.load_meta(str(ITER / "meta/test_meta.jsonl")); sids = sorted(meta)
-past_fl = dict(np.load(ITER / "flows/test_past_flow.npz")); s1b_fl = dict(np.load(ITER / "flows/test_s1b_videos_flow.npz"))
+past_fl = dict(np.load(ITER / "flows/test_past_flow.npz")); s1b_fl = dict(np.load(ITER / "flows/test_base_videos_flow.npz"))
 s0 = dict(np.load(ITER / "wave1/gen/H21c_s0/flow.npz")); s1 = dict(np.load(ITER / "wave1/gen/H21c_s1/flow.npz"))
-pick = json.load(open(Path(__file__).resolve().parent / "setc_pick416.json")); r0 = dict(s1b_fl)
+pick = json.load(open(Path(__file__).resolve().parent / "pick416.json")); r0 = dict(s1b_fl)
 for k, p in pick.items(): r0[k] = s0[k] if "H21c_s0" in p else s1[k]
 r3 = {json.loads(l)["scenario_id"]: np.asarray(json.loads(l)["future_trajectory"], float) for l in open(Path(os.environ["KLT_WAVE1"]) / "pkg_final_416_R3/trajectories.jsonl")}
 rows = []
