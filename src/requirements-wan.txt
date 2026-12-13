@@ -1,5 +1,5 @@
-# Wan2.2 generation env (separate from requirements-qalign.txt: OneAlign needs transformers==4.36.1)
---extra-index-url https://download.pytorch.org/whl/cu124
+# Generation environment: Python 3.11, installed with uv --torch-backend=cu124.
+# Separate from requirements-qalign.txt: OneAlign needs transformers==4.36.1.
 torch==2.6.0
 torchvision==0.21.0
 diffusers==0.35.2
@@ -8,7 +8,6 @@ accelerate>=1.6
 ftfy
 sentencepiece
 protobuf
-imageio
 numpy<2.3
 pillow
-pyarrow
+scikit-learn

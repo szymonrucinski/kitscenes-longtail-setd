@@ -1,5 +1,5 @@
 """Pick (scene, camera) pairs to regenerate: Set-C scenes whose front and rear yaw disagree.
-The camera to regenerate is the one whose yaw disagrees with the plan's steering sign. Uses no labels.
+A straight segment votes 1 for the camera with the larger absolute yaw. A turning segment votes 0.5 for each camera, so a tie goes to front. Uses no labels.
 
 usage: python select_fr.py OUTDIR NPILOT
 """

@@ -1,6 +1,6 @@
 # Read-aloud script: Set-D method video
 
-Total about 3 minutes (478 words, about 3 minutes at 150 words a minute). Times are per slide. Every number is on the slide and in CHECK.md. Advance with the right arrow or space. The mark " / " shows a short pause for breath.
+Total about 3 minutes (478 words at 150 words a minute). Times are per slide. Every number is traced in CHECK.md. Advance with the right arrow or space. The mark " / " shows a short pause for breath.
 
 ## 01 · Training-free. 2nd place. (about 0:18)
 

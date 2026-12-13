@@ -1,4 +1,5 @@
 #!/bin/bash
+set -e
 cd ${KIT_WIN}/fw/out
 grep -v -F -f <(awk '{print $2" "$3}' manifest_pilot.txt) manifest_all.txt > m_rest.txt
 split -n l/3 -d m_rest.txt mchunk_

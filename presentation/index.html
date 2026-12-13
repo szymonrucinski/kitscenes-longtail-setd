@@ -126,26 +126,6 @@ figure { margin: 0; }
 .gif { position: relative; border-radius: var(--r-in); overflow: hidden; background: var(--surface-2); line-height: 0; }
 .gif img { display: block; width: 100%; height: auto; }
 
-.gif::before, .gif::after { content: ""; position: absolute; background: var(--surface); opacity: 0.92; pointer-events: none; }
-.gif.split::before, .gif.quad::before { left: calc(50% - 1px); top: 0; bottom: 0; width: 2px; }
-.gif.quad::after { top: calc(50% - 1px); left: 0; right: 0; height: 2px; }
-.gif.six::before { left: 0; right: 0; top: 0; bottom: 0; background: linear-gradient(90deg, transparent calc(33.333% - 1px), var(--surface) 0 calc(33.333% + 1px), transparent 0 calc(66.667% - 1px), var(--surface) 0 calc(66.667% + 1px), transparent 0); }
-.gif.six::after { top: calc(50% - 1px); left: 0; right: 0; height: 2px; }
-.tag { position: absolute; z-index: 1; top: 10px; font: 600 var(--t-lab)/1 var(--font-mono); letter-spacing: 0.04em; color: var(--bg); background: rgba(29, 6, 1, 0.74); border: 1px solid rgba(255, 255, 255, 0.14); padding: 6px 10px; border-radius: 7px; }
-.tag.d { background: color-mix(in srgb, var(--petrol) 84%, transparent); border-color: rgba(124, 158, 221, 0.48); color: var(--accent-soft); }
-.tag.r2 { top: calc(50% + 10px); }
-.gif.six .tag.c1, .gif.quad .tag.c1, .gif.split .tag.l { left: 10px; }
-.gif.six .tag.c2 { left: calc(33.333% + 10px); }
-.gif.six .tag.c3 { left: calc(66.667% + 10px); }
-.gif.quad .tag.c2 { left: calc(50% + 10px); }
-.gif.split .tag.r { right: 10px; }
-
-.cols { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; font: 600 var(--t-lab)/1 var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; }
-.cols span { display: flex; align-items: center; justify-content: center; gap: 8px; padding: 9px 12px; background: var(--surface-2); color: var(--fg-2); }
-.cols span::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--fg-3); flex: none; }
-.cols span + span { background: var(--accent-soft); color: var(--accent-ink); border-left: 1.5px solid var(--accent-line); }
-.cols span + span::before { background: var(--accent); }
-
 .tile { border: 1.5px solid var(--line); border-radius: var(--r-card); padding: 18px 26px 18px; }
 .tile b { display: block; margin: 6px 0 4px; font: 700 56px/1.05 var(--font-mono); letter-spacing: -0.03em; }
 .tile > span:last-child { display: block; font: 400 var(--t-cap)/1.3 var(--font-sans); }
@@ -162,9 +142,6 @@ svg .Lk { font-size: 26px; font-weight: 600; fill: var(--fg-1); }
 svg .num { font-family: var(--font-mono); font-weight: 700; font-size: 96px; letter-spacing: -0.03em; fill: var(--fg-1); }
 svg .num.dim { font-weight: 500; font-size: 64px; fill: rgba(29, 6, 1, 0.70); }
 .gifcard { padding: 18px 20px; }
-.cols { font-size: 18px; }
-.cols span { padding: 11px 12px; }
-.tag { font-size: 18px; padding: 7px 11px; }
 
 .s1 { padding: 92px 96px 62px; }
 .s1 .one { grid-template-columns: 700px minmax(0, 1fr); gap: 44px; }
@@ -242,10 +219,8 @@ body.print #hud { display: none; }
       </div>
     </div>
     <figure class="card focal gifcard hero" data-hero data-in="b">
-      <div class="gif six">
-        <img src="../assets/hero-six-camera.gif" width="960" height="416" alt="Six camera clips of one scene from our final submission">
-        <span class="tag c1">front left</span><span class="tag c2">front</span><span class="tag c3">front right</span>
-        <span class="tag r2 c1">rear left</span><span class="tag r2 c2">rear</span><span class="tag r2 c3">rear right</span>
+      <div class="gif">
+        <img src="../assets/hero-six-camera.gif" width="672" height="292" alt="Six camera clips of one scene from our final submission">
       </div>
     </figure>
   </div>
@@ -286,10 +261,8 @@ body.print #hud { display: none; }
   <div class="head" data-in="a"><span class="num">03 /</span><h2>Regenerate the camera that disagrees</h2><span class="rule"></span></div>
   <div class="one">
     <figure class="card focal gifcard hero" data-hero data-in="b">
-      <div class="cols"><span>Before</span><span>After · regenerated</span></div>
-      <div class="gif quad">
-        <img src="../assets/setc-vs-setd.gif" width="876" height="568" alt="One scene, front and rear camera: the earlier clip on the left, the regenerated clip on the right">
-        <span class="tag c1">front</span><span class="tag c2 d">front</span><span class="tag r2 c1">rear</span><span class="tag r2 c2 d">rear</span>
+      <div class="gif">
+        <img src="../assets/setc-vs-setd.gif" width="608" height="428" alt="One scene, front and rear camera: the earlier clip on the left, the regenerated clip on the right">
       </div>
     </figure>
     <p class="say" data-in="c">The real past stays locked in 3 latent frames.</p>
